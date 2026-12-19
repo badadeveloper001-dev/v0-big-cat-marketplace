@@ -245,13 +245,6 @@ export function LandingPage() {
             <div className="absolute -inset-4 rounded-[36px] bg-gradient-to-br from-[#00A651]/20 via-transparent to-violet-500/20 blur-2xl" />
             <div className="relative rounded-[32px] border border-white/10 bg-white/5 p-2 shadow-[0_20px_80px_rgba(0,0,0,0.35)] backdrop-blur-xl">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[26px] bg-[#0a1b0f]">
-                <Image
-                  src="/hero-marketplace.png"
-                  alt="BigCat Marketplace — Your Market. Your Culture. One Click."
-                  fill
-                  priority
-                  className="object-cover object-top"
-                />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#03160a]/85 via-[#032c0e]/15 to-transparent" />
 
                 <div className="absolute top-4 left-4 rounded-full border border-white/15 bg-[#032c0e]/80 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-md">
