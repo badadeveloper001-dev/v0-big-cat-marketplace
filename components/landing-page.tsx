@@ -167,8 +167,8 @@ export function LandingPage() {
         <div className="absolute top-24 right-0 w-96 h-96 rounded-full bg-violet-600/10 blur-[100px] pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-80 h-80 rounded-full bg-sky-500/10 blur-[100px] pointer-events-none" />
 
-        <div className="relative max-w-6xl mx-auto grid lg:grid-cols-[1.05fr_0.95fr] gap-10 items-center">
-          <div className="text-center lg:text-left">
+        <div className="relative max-w-3xl mx-auto">
+          <div className="text-center">
             <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-1.5 mb-7">
               <span className="w-2 h-2 rounded-full bg-[#00A651] animate-pulse" />
               <span className="text-xs font-semibold text-gray-300 uppercase tracking-widest">
@@ -186,11 +186,11 @@ export function LandingPage() {
               </span>
             </h1>
 
-            <p className="text-gray-300/90 text-lg sm:text-xl max-w-2xl lg:max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+            <p className="text-gray-300/90 text-lg sm:text-xl max-w-2xl mx-auto mb-8 leading-relaxed">
               A premium marketplace for products and services, powered by AI, secured by PalmPay escrow, and designed for modern Nigerian buyers, merchants, and service providers.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center lg:items-center justify-center lg:justify-start gap-4">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 href="/marketplace"
                 className="group inline-flex items-center gap-2 bg-[#00A651] hover:bg-[#17bd49] text-white text-base font-bold px-8 py-4 rounded-full shadow-2xl shadow-black/40 transition-all hover:-translate-y-0.5"
@@ -227,7 +227,7 @@ export function LandingPage() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mt-8">
+            <div className="flex flex-wrap items-center justify-center gap-3 mt-8">
               {stats.map((stat) => (
                 <div
                   key={stat.label}
@@ -241,7 +241,7 @@ export function LandingPage() {
             </div>
           </div>
 
-          <div className="relative">
+          <div className="hidden">
             <div className="absolute -inset-4 rounded-[36px] bg-gradient-to-br from-[#00A651]/20 via-transparent to-violet-500/20 blur-2xl" />
             <div className="relative rounded-[32px] border border-white/10 bg-white/5 p-2 shadow-[0_20px_80px_rgba(0,0,0,0.35)] backdrop-blur-xl">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[26px] bg-[#0a1b0f]">
