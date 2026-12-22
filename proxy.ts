@@ -1,5 +1,75 @@
 import { type NextRequest, NextResponse } from 'next/server'
 
+// TEMPORARY GLOBAL MAINTENANCE GATE.
+// Keep the existing application, authentication, routing, and API code below intact.
+// Set MAINTENANCE_MODE to false only when the owner explicitly authorizes reopening.
+const MAINTENANCE_MODE = true
+
+const MAINTENANCE_HTML = `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>503 Service Temporarily Unavailable</title>
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: #fff;
+        color: #000;
+      }
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      main {
+        display: flex;
+        width: 100%;
+        min-height: 100vh;
+        min-height: 100dvh;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(1.5rem, 3.2vh, 3rem);
+        padding: 1rem 0.75rem;
+        overflow: hidden;
+        text-align: center;
+      }
+      h1 {
+        margin: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: clamp(12rem, 30vw, 20rem);
+        font-weight: 700;
+        letter-spacing: -0.065em;
+        line-height: 0.82;
+      }
+      p {
+        margin: 0;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+        font-size: clamp(0.9rem, 4.7vw, 3rem);
+        font-weight: 400;
+        letter-spacing: -0.045em;
+        line-height: 1.2;
+        white-space: nowrap;
+      }
+      @media (max-width: 420px) {
+        main { gap: 1.75rem; }
+        h1 { font-size: clamp(10rem, 30vw, 12rem); }
+        p { font-size: clamp(0.85rem, 4.55vw, 1.2rem); letter-spacing: -0.055em; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>503</h1>
+      <p>Service Temporarily Unavailable</p>
+    </main>
+  </body>
+</html>`
+
 // In-memory rate limit store per edge instance.
 // Each serverless invocation gets its own process, so this caps
 // burst abuse within a single invocation window, not globally.
@@ -40,6 +110,18 @@ function isRateLimited(ip: string, path: string): { limited: boolean; remaining:
 }
 
 export function proxy(request: NextRequest) {
+  if (MAINTENANCE_MODE) {
+    return new NextResponse(MAINTENANCE_HTML, {
+      status: 503,
+      headers: {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+        'X-Robots-Tag': 'noindex, nofollow',
+        'Retry-After': '3600',
+      },
+    })
+  }
+
   const hostname = request.headers.get('host') || ''
   const { pathname } = request.nextUrl
 
